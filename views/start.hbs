@@ -1,0 +1,92 @@
+{{> menu id="home" loggedIn=loggedIn user=user}}
+
+<section class="cv-hero">
+  <div class="cv-hero-content">
+    <h1 class="cv-hero-title">CINEMAKSYM</h1>
+    <p class="cv-hero-subtitle">Your Personal Movie Universe</p>
+    <p class="cv-hero-desc">
+      Create and manage your movie collections. Organise films by genre,
+      rate your favourites, and discover what to watch next.
+    </p>
+    {{#if loggedIn}}
+      <a href="/dashboard" class="cv-hero-btn">Go to Dashboard →</a>
+    {{else}}
+      <a href="/register" class="cv-hero-btn">Get Started Free →</a>
+      <a href="/login" class="cv-hero-btn-ghost">Already have an account?</a>
+    {{/if}}
+  </div>
+  <div class="cv-hero-film-strip">
+    <div class="film-hole"></div><div class="film-hole"></div>
+    <div class="film-hole"></div><div class="film-hole"></div>
+    <div class="film-hole"></div><div class="film-hole"></div>
+  </div>
+</section>
+
+{{#if userStats}}
+<section class="cv-stats-section">
+  <div class="cv-container">
+    <h2 class="cv-section-title">
+      <span class="cv-accent">{{user.name}}</span>'s Stats
+    </h2>
+    <div class="cv-stats-grid">
+      <div class="cv-stat-card">
+        <div class="cv-stat-icon">🗂️</div>
+        <div class="cv-stat-value">{{userStats.totalCategories}}</div>
+        <div class="cv-stat-label">Collections</div>
+      </div>
+      <div class="cv-stat-card">
+        <div class="cv-stat-icon">🎬</div>
+        <div class="cv-stat-value">{{userStats.totalMovies}}</div>
+        <div class="cv-stat-label">Total Movies</div>
+      </div>
+      <div class="cv-stat-card">
+        <div class="cv-stat-icon">📊</div>
+        <div class="cv-stat-value">{{userStats.avgMovies}}</div>
+        <div class="cv-stat-label">Avg per Collection</div>
+      </div>
+      <div class="cv-stat-card cv-stat-highlight-green">
+        <div class="cv-stat-icon">🏆</div>
+        <div class="cv-stat-value">{{userStats.mostMovies}}</div>
+        <div class="cv-stat-label">Most in: {{userStats.richestCategory}}</div>
+      </div>
+      <div class="cv-stat-card cv-stat-highlight-red">
+        <div class="cv-stat-icon">📉</div>
+        <div class="cv-stat-value">{{userStats.leastMovies}}</div>
+        <div class="cv-stat-label">Least in: {{userStats.leanestCategory}}</div>
+      </div>
+    </div>
+  </div>
+</section>
+{{/if}}
+
+<section class="cv-features">
+  <div class="cv-container">
+    <h2 class="cv-section-title">What You Can Do</h2>
+    <div class="cv-features-grid">
+      <div class="cv-feature-card">
+        <div class="cv-feature-icon">🗂️</div>
+        <h3>Organise Collections</h3>
+        <p>Create categories like Action, Drama, Sci-Fi and fill them with your favourite films.</p>
+      </div>
+      <div class="cv-feature-card">
+        <div class="cv-feature-icon">⭐</div>
+        <h3>Rate Your Movies</h3>
+        <p>Give each film a rating from 1 to 10 and track what's truly worth watching.</p>
+      </div>
+      <div class="cv-feature-card">
+        <div class="cv-feature-icon">🔍</div>
+        <h3>Search & Sort</h3>
+        <p>Quickly find collections and sort them by title or number of movies.</p>
+      </div>
+      <div class="cv-feature-card">
+        <div class="cv-feature-icon">🖼️</div>
+        <h3>Add Images</h3>
+        <p>Upload cover art for your collections and movie posters for each film.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="cv-footer">
+  <p>CineMaksym &copy; 2026 &mdash; Built by Maksym Mushta</p>
+</footer>

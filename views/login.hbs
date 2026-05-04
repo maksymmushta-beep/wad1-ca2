@@ -1,0 +1,29 @@
+{{> menu id="" loggedIn=false}}
+
+<div class="cv-auth-page">
+  <div class="cv-auth-card">
+    <div class="cv-auth-logo">🎬</div>
+    <h1 class="cv-auth-title">Welcome Back</h1>
+    <p class="cv-auth-sub">Sign in to your CineMaksym account</p>
+
+    {{#if error}}
+      <div class="cv-alert cv-alert-error">{{error}}</div>
+    {{/if}}
+
+    <form action="/login" method="POST" class="cv-form">
+      <div class="cv-form-group">
+        <label class="cv-label">Email</label>
+        <input class="cv-input" type="email" name="email" placeholder="your@email.com" required autofocus>
+      </div>
+      <div class="cv-form-group">
+        <label class="cv-label">Password</label>
+        <input class="cv-input" type="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="cv-submit-btn">Log In</button>
+    </form>
+
+    <p class="cv-auth-footer">
+      Don't have an account? <a href="/register" class="cv-link">Sign Up</a>
+    </p>
+  </div>
+</div>

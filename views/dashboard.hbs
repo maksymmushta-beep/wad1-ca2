@@ -1,0 +1,89 @@
+{{> menu id="dashboard" loggedIn=loggedIn user=user}}
+
+<div class="cv-container cv-page">
+  <div class="cv-page-header">
+    <h1 class="cv-page-title">📽️ Dashboard</h1>
+    <p class="cv-page-sub">Welcome back, <span class="cv-accent">{{user.name}}</span></p>
+  </div>
+
+  <!-- Search & Sort Bar -->
+  <form action="/dashboard" method="GET" class="cv-search-bar">
+    <input
+      class="cv-search-input"
+      type="text"
+      name="searchTerm"
+      placeholder="🔍 Search collections..."
+      value="{{search}}"
+    >
+    <div class="cv-sort-group">
+      <label class="cv-sort-label">Sort:</label>
+      <select class="cv-select" name="sort" onchange="this.form.submit()">
+        <option value="">— None —</option>
+        <option value="title" {{#if titleSelected}}selected{{/if}}>Title</option>
+        <option value="movies" {{#if moviesSelected}}selected{{/if}}>Movie Count</option>
+      </select>
+      <select class="cv-select" name="order" onchange="this.form.submit()">
+        <option value="asc" {{#if ascSelected}}selected{{/if}}>↑ Asc</option>
+        <option value="desc" {{#if descSelected}}selected{{/if}}>↓ Desc</option>
+      </select>
+      <button type="submit" class="cv-search-btn">Sort</button>
+    </div>
+  </form>
+
+  <!-- Collections Grid -->
+  {{#unless categories}}
+    <div class="cv-empty-state">
+      <div class="cv-empty-icon">🎞️</div>
+      <p>No collections yet. Add your first one below!</p>
+    </div>
+  {{/unless}}
+
+  <div class="cv-cards-grid">
+    {{#each categories}}
+    <div class="cv-card">
+      {{#if image}}
+        <div class="cv-card-img-wrap">
+          <img src="{{image}}" alt="{{title}}" class="cv-card-img">
+        </div>
+      {{else}}
+        <div class="cv-card-img-placeholder">🎬</div>
+      {{/if}}
+      <div class="cv-card-body">
+        <h3 class="cv-card-title">{{uppercase title}}</h3>
+        <p class="cv-card-meta">
+          🎥 {{movies.length}} movie{{#unless (eq movies.length 1)}}s{{/unless}}
+        </p>
+        {{#if date}}
+          <p class="cv-card-date">📅 {{formatDate date}}</p>
+        {{/if}}
+      </div>
+      <div class="cv-card-actions">
+        <a href="/category/{{id}}" class="cv-btn-icon" title="Open Collection">📂</a>
+        <a href="/dashboard/deletecategory/{{id}}" class="cv-btn-icon cv-btn-danger"
+           title="Delete Collection"
+           onclick="return confirm('Delete collection {{title}}?')">🗑️</a>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+
+  <!-- Add New Collection Form -->
+  <div class="cv-form-card">
+    <h2 class="cv-form-title">➕ Add New Collection</h2>
+    <form action="/dashboard/addcategory" method="POST" enctype="multipart/form-data" class="cv-form cv-form-inline">
+      <div class="cv-form-group">
+        <label class="cv-label">Collection Name</label>
+        <input class="cv-input" type="text" name="title" placeholder="e.g. Horror Classics" required>
+      </div>
+      <div class="cv-form-group">
+        <label class="cv-label">Cover Image <span class="cv-hint">(optional)</span></label>
+        <input class="cv-input cv-file-input" type="file" name="image" accept="image/*">
+      </div>
+      <button type="submit" class="cv-submit-btn">Add Collection</button>
+    </form>
+  </div>
+</div>
+
+<footer class="cv-footer">
+  <p>CineMaksym &copy; 2026 &mdash; Built by Maksym Mushta</p>
+</footer>

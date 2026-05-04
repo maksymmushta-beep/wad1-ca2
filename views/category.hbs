@@ -1,0 +1,119 @@
+{{> menu id="dashboard" loggedIn=loggedIn user=user}}
+
+<div class="cv-container cv-page">
+  <div class="cv-page-header">
+    <a href="/dashboard" class="cv-back-link">← Back to Dashboard</a>
+    <h1 class="cv-page-title">{{uppercase category.title}}</h1>
+    <p class="cv-page-sub">{{category.movies.length}} movie{{#unless (eq category.movies.length 1)}}s{{/unless}} in this collection</p>
+  </div>
+
+  <!-- Movies Table -->
+  {{#if category.movies}}
+  <div class="cv-table-wrap">
+    <table class="cv-table">
+      <thead>
+        <tr>
+          <th>🖼️</th>
+          <th>Title</th>
+          <th>Year</th>
+          <th>Rating</th>
+          <th>Edit</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each category.movies}}
+        <!-- Display Row -->
+        <tr class="cv-movie-row" id="row-{{id}}">
+          <td>
+            {{#if image}}
+              <img src="{{image}}" alt="{{title}}" class="cv-movie-thumb">
+            {{else}}
+              <span class="cv-movie-thumb-placeholder">🎬</span>
+            {{/if}}
+          </td>
+          <td class="cv-movie-title-cell">{{title}}</td>
+          <td>{{year}}</td>
+          <td>
+            <span class="cv-rating cv-rating-{{ratingColor rating}}">
+              {{rating}}/10
+            </span>
+          </td>
+          <td>
+            <button class="cv-btn-icon" onclick="showEdit('{{id}}')" title="Edit">✏️</button>
+          </td>
+          <td>
+            <a href="/category/{{../category.id}}/deletemovie/{{id}}"
+               class="cv-btn-icon cv-btn-danger"
+               onclick="return confirm('Delete {{title}}?')"
+               title="Delete">🗑️</a>
+          </td>
+        </tr>
+        <!-- Edit Row -->
+        <tr class="cv-edit-row" id="edit-{{id}}" style="display:none;">
+          <td colspan="6">
+            <form action="/category/{{../category.id}}/updatemovie/{{id}}" method="POST" enctype="multipart/form-data" class="cv-inline-edit-form">
+              <input type="hidden" name="existingImage" value="{{image}}">
+              <div class="cv-inline-edit-fields">
+                <input class="cv-input cv-input-sm" type="text" name="title" value="{{title}}" placeholder="Title" required>
+                <input class="cv-input cv-input-sm" type="number" name="year" value="{{year}}" placeholder="Year" min="1900" max="2030">
+                <input class="cv-input cv-input-sm" type="number" name="rating" value="{{rating}}" placeholder="Rating 1-10" min="1" max="10">
+                <input class="cv-input cv-input-sm cv-file-input" type="file" name="image" accept="image/*">
+                <div class="cv-inline-edit-btns">
+                  <button type="submit" class="cv-btn-icon" title="Save">💾</button>
+                  <button type="button" class="cv-btn-icon" onclick="hideEdit('{{id}}')" title="Cancel">↩️</button>
+                </div>
+              </div>
+            </form>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{else}}
+    <div class="cv-empty-state">
+      <div class="cv-empty-icon">🎞️</div>
+      <p>No movies yet. Add your first one below!</p>
+    </div>
+  {{/if}}
+
+  <!-- Add Movie Form -->
+  <div class="cv-form-card">
+    <h2 class="cv-form-title">➕ Add Movie to {{category.title}}</h2>
+    <form action="/category/{{category.id}}/addmovie" method="POST" enctype="multipart/form-data" class="cv-form cv-form-inline">
+      <div class="cv-form-group">
+        <label class="cv-label">Movie Title</label>
+        <input class="cv-input" type="text" name="title" placeholder="e.g. Inception" required>
+      </div>
+      <div class="cv-form-group">
+        <label class="cv-label">Year</label>
+        <input class="cv-input" type="number" name="year" placeholder="2010" min="1900" max="2030">
+      </div>
+      <div class="cv-form-group">
+        <label class="cv-label">Rating <span class="cv-hint">(1–10)</span></label>
+        <input class="cv-input" type="number" name="rating" placeholder="8" min="1" max="10">
+      </div>
+      <div class="cv-form-group">
+        <label class="cv-label">Movie Poster <span class="cv-hint">(optional)</span></label>
+        <input class="cv-input cv-file-input" type="file" name="image" accept="image/*">
+      </div>
+      <button type="submit" class="cv-submit-btn">Add Movie</button>
+    </form>
+  </div>
+</div>
+
+<footer class="cv-footer">
+  <p>CineMaksym &copy; 2025 &mdash; Built by Maksym Mushta</p>
+</footer>
+
+<script>
+function showEdit(id) {
+  document.getElementById('row-' + id).style.display = 'none';
+  document.getElementById('edit-' + id).style.display = 'table-row';
+}
+function hideEdit(id) {
+  document.getElementById('edit-' + id).style.display = 'none';
+  document.getElementById('row-' + id).style.display = 'table-row';
+}
+</script>

@@ -1,0 +1,41 @@
+{{> menu id="" loggedIn=false}}
+
+<div class="cv-auth-page">
+  <div class="cv-auth-card">
+    <div class="cv-auth-logo">🎬</div>
+    <h1 class="cv-auth-title">Create Account</h1>
+    <p class="cv-auth-sub">Join CineMaksym and start your collection</p>
+
+    {{#if error}}
+      <div class="cv-alert cv-alert-error">{{error}}</div>
+    {{/if}}
+
+    <form action="/register" method="POST" enctype="multipart/form-data" class="cv-form">
+      <div class="cv-form-group">
+        <label class="cv-label">Full Name</label>
+        <input class="cv-input" type="text" name="name" placeholder="Your Name" required autofocus>
+      </div>
+      <div class="cv-form-group">
+        <label class="cv-label">Email</label>
+        <input class="cv-input" type="email" name="email" placeholder="your@email.com" required>
+      </div>
+      <div class="cv-form-group">
+        <label class="cv-label">Password <span class="cv-hint">(min. 6 characters)</span></label>
+        <input class="cv-input" type="password" name="password" placeholder="••••••••" required minlength="6">
+      </div>
+      <div class="cv-form-group">
+        <label class="cv-label">Confirm Password</label>
+        <input class="cv-input" type="password" name="confirmPassword" placeholder="••••••••" required>
+      </div>
+      <div class="cv-form-group">
+        <label class="cv-label">Profile Photo <span class="cv-hint">(optional)</span></label>
+        <input class="cv-input cv-file-input" type="file" name="image" accept="image/*">
+      </div>
+      <button type="submit" class="cv-submit-btn">Create Account</button>
+    </form>
+
+    <p class="cv-auth-footer">
+      Already have an account? <a href="/login" class="cv-link">Log In</a>
+    </p>
+  </div>
+</div>

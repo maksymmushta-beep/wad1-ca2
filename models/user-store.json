@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "id": "user-001",
+      "name": "Maksym Mushta",
+      "email": "admin@movies.com",
+      "password": "$2b$10$TdHjTbNxlG1eHNITvhEAkOHYVQEGlQqfa3glF8dxDHLtqka83fp8G",
+      "image": "",
+      "date": "2024-01-01T00:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "movieCollection": [
+    {
+      "id": "cat-001",
+      "title": "Action Movies",
+      "image": "",
+      "date": "2026-04-10T10:00:00.000Z",
+      "userId": "user-001",
+      "movies": [
+        { "id": "mov-001", "title": "Mad Max: Fury Road", "year": 2015, "rating": 8, "image": "" },
+        { "id": "mov-002", "title": "John Wick", "year": 2014, "rating": 7, "image": "" },
+        { "id": "mov-003", "title": "Die Hard", "year": 1988, "rating": 9, "image": "" }
+      ]
+    },
+    {
+      "id": "cat-002",
+      "title": "Comedy Movies",
+      "image": "",
+      "date": "2026-04-12T10:00:00.000Z",
+      "userId": "user-001",
+      "movies": [
+        { "id": "mov-004", "title": "The Grand Budapest Hotel", "year": 2014, "rating": 8, "image": "" },
+        { "id": "mov-005", "title": "Superbad", "year": 2007, "rating": 7, "image": "" }
+      ]
+    },
+    {
+      "id": "cat-003",
+      "title": "Drama Movies",
+      "image": "",
+      "date": "2026-04-15T10:00:00.000Z",
+      "userId": "user-001",
+      "movies": [
+        { "id": "mov-006", "title": "The Shawshank Redemption", "year": 1994, "rating": 9, "image": "" },
+        { "id": "mov-007", "title": "The Godfather", "year": 1972, "rating": 10, "image": "" }
+      ]
+    },
+    {
+      "id": "cat-004",
+      "title": "Sci-Fi Movies",
+      "image": "",
+      "date": "2026-04-02T10:00:00.000Z",
+      "userId": "user-001",
+      "movies": [
+        { "id": "mov-008", "title": "Inception", "year": 2010, "rating": 9, "image": "" },
+        { "id": "mov-009", "title": "Interstellar", "year": 2014, "rating": 8, "image": "" },
+        { "id": "mov-010", "title": "Blade Runner 2049", "year": 2017, "rating": 8, "image": "" },
+        { "id": "mov-011", "title": "The Matrix", "year": 1999, "rating": 9, "image": "" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<nav class="cv-nav">
+  <div class="cv-nav-inner">
+    <a href="/" class="cv-logo">
+      🎬 <span>CineMaksym</span>
+    </a>
+    <div class="cv-nav-links">
+      {{#if loggedIn}}
+        <a id="nav-dashboard" class="cv-nav-item" href="/dashboard">Dashboard</a>
+        <a id="nav-about" class="cv-nav-item" href="/about">About</a>
+        <span class="cv-nav-user">
+          {{#if user.image}}<img src="{{user.image}}" class="cv-avatar" alt="avatar">{{/if}}
+          <span class="cv-username">{{user.name}}</span>
+        </span>
+        <a href="/logout" class="cv-btn-logout">Logout</a>
+      {{else}}
+        <a id="nav-about" class="cv-nav-item" href="/about">About</a>
+        <a href="/login" class="cv-btn-login">Login</a>
+        <a href="/register" class="cv-btn-register">Sign Up</a>
+      {{/if}}
+    </div>
+  </div>
+</nav>
+
+<script>
+  const active = document.querySelector('#nav-{{id}}');
+  if (active) active.classList.add('active');
+</script>

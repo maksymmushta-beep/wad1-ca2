@@ -1,0 +1,12 @@
+{
+  "info": [
+    {
+      "appTitle": "CineMaksym",
+      "version": "2.0",
+      "location": "Waterford, Ireland",
+      "creators": [
+        { "name": "Maksym Mushta", "email": "maksymmushta@email.com", "role": "Developer" }
+      ]
+    }
+  ]
+}
